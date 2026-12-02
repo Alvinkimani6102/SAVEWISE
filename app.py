@@ -102,7 +102,7 @@ def login_required(route_function):
 # Homepage
 @app.route("/")
 def home():
-    return render_template("home.html")
+    return redirect(url_for("login"))
 
 
 # Registration
