@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | SAVEWISE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #26352d;
+        }
+
+        header {
+            background: #174b35;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #174b35;
+        }
+
+        .danger-section {
+            margin-top: 30px;
+            padding: 22px;
+            border: 1px solid #f0caca;
+            border-radius: 10px;
+            background: #fffafa;
+        }
+
+        .danger-section h3 {
+            color: #b42318;
+            margin-top: 0;
+        }
+
+        .warning {
+            color: #754b00;
+            background: #fff4d6;
+            padding: 14px;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5cf;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 13px 20px;
+            background: #b42318;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #8f1c13;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+        }
+
+        .success {
+            background: #e4f5e9;
+            color: #176b35;
+        }
+
+        .error {
+            background: #fde8e7;
+            color: #a32118;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+
+            .settings-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SAVEWISE</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="settings-card">
+
+        <h1>Settings</h1>
+        <p>Manage your SAVEWISE account and savings data.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="danger-section">
+
+            <h3>Clear All Savings Data</h3>
+
+            <p>
+                This action permanently deletes all your deposits
+                and withdrawals from SAVEWISE.
+            </p>
+
+            <div class="warning">
+                <strong>Warning:</strong>  This action cannot be undone.
+                Your account, login password, and dashboard preferences
+                will remain unchanged.
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('clear_all_data') }}">
+
+                <label for="password">
+                    Enter your account password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Your account password"
+                    required
+                >
+
+                <label for="confirmation">
+                    Type CLEAR to confirm
+                </label>
+
+                <input
+                    type="text"
+                    id="confirmation"
+                    name="confirmation"
+                    placeholder="Type CLEAR"
+                    required
+                >
+
+                <button type="submit"
+                        onclick="return confirm('Are you sure you want to permanently delete all your savings transactions?');">
+                    Clear All Savings Data
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

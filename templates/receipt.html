@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ "Deposit" if transaction.type == "deposit" else "Withdrawal" }} Receipt | SAVEWISE
+    </title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f1f5f2;
+            font-family: Arial, sans-serif;
+            color: #26352b;
+        }
+
+        .receipt {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #198754;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #198754;
+            margin-bottom: 5px;
+        }
+
+        .success {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.deposit-color {
+    color: #198754;
+}
+
+.withdrawal-color {
+    color: #dc6545;
+}
+
+        .details {
+            margin-top: 25px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .detail span:first-child {
+            color: #666;
+        }
+
+        .detail strong:last-child {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+      .amount {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button, a {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button {
+            background: #198754;
+            color: white;
+        }
+
+        a {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .buttons {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .receipt {
+                padding: 20px;
+            }
+
+            .detail {
+                font-size: 13px;
+            }
+
+            .amount {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <div class="header">
+        <h1>SAVEWISE</h1>
+        <p>Personal Savings Management</p>
+
+        <div class="success {{ 'deposit-color' if transaction.type == 'deposit' else 'withdrawal-color' }}">
+            {{ "DEPOSIT RECORDED" if transaction.type == "deposit" else "WITHDRAWAL RECORDED" }}
+        </div>
+    </div>
+
+    <div class="details">
+
+        <div class="detail">
+            <span>Receipt Number</span>
+            <strong>{{ transaction.receipt_number }}</strong>
+        </div>
+
+        <div class="detail">
+            <span>Account Holder</span>
+            <strong>{{ user.name }}</strong>
+        </div>
+
+        <div class="detail">
+            <span>Transaction Type</span>
+            <strong>{{ transaction.type|capitalize }}</strong>
+        </div>
+
+        <div class="detail">
+            <span>Amount</span>
+            <strong class="amount {{ 'deposit-color' if transaction.type == 'deposit' else 'withdrawal-color' }}">
+                {{ transaction.currency }}
+                {{ "%.2f"|format(transaction.amount.to_decimal()) }}
+            </strong>
+        </div>
+
+        <div class="detail">
+            <span>Source</span>
+            <strong>{{ transaction.source }}</strong>
+        </div>
+
+        {% if transaction.type == "deposit" and transaction.depositor_name %}
+        <div class="detail">
+            <span>Deposited By</span>
+            <strong>{{ transaction.depositor_name }}</strong>
+        </div>
+        {% endif %}
+
+        <div class="detail">
+            <span>Transaction Reference</span>
+            <strong>{{ transaction.reference or "Not provided" }}</strong>
+        </div>
+
+        <div class="detail">
+            <span>Transaction Date</span>
+            <strong>
+                {{ transaction.transaction_date.strftime("%d %B %Y, %I:%M %p") }}
+            </strong>
+        </div>
+
+        <div class="detail">
+            <span>Recorded On</span>
+            <strong>
+                {{ transaction.created_at.strftime("%d %B %Y, %I:%M %p UTC") }}
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>This receipt confirms that the transaction was recorded in SAVEWISE.</p>
+
+        {% if transaction.type == "deposit" %}
+            <p>It is not independent verification of funds received by a bank or mobile money provider.</p>
+        {% else %}
+            <p>It is not independent verification that funds were received by the withdrawal recipient.</p>
+        {% endif %}
+    </div>
+
+    <div class="buttons">
+        <button onclick="window.print()">Print Receipt</button>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

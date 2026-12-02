@@ -1,0 +1,1356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SAVEWISE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #333;
+        }
+
+        header {
+            background: #174b35;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .logout-button {
+            background: white;
+            color: #174b35;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-card,
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h1,
+        .section-card h2 {
+            color: #174b35;
+            margin-top: 0;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce3;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #146c43;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .balance-card {
+            background: #edf7f0;
+            border-left: 4px solid #198754;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .balance-card h3 {
+            margin: 0 0 10px;
+            color: #174b35;
+        }
+
+        .balance-amount {
+            font-size: 23px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        th {
+            background: #edf7f0;
+            color: #174b35;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            main {
+                margin-top: 20px;
+                padding: 0 12px;
+            }
+
+            .welcome-card,
+            .section-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+
+        .receipt-link {
+    display: inline-block;
+    background: #198754;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.receipt-link:hover {
+    background: #146c43;
+}
+
+.transaction-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+    padding: 18px;
+    background: #f8faf9;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filter-group label {
+    font-size: 13px;
+    color: #174b35;
+}
+
+.clear-filters {
+    background: #174b35;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    align-self: end;
+}
+
+.clear-filters:hover {
+    background: #198754;
+}
+
+#transaction-count {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+#no-filter-results {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .transaction-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Savings action buttons */
+.balance-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.balance-heading h2 {
+    margin-bottom: 0;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.deposit-icon {
+    background: #198754;
+}
+
+.withdraw-icon {
+    background: #dc3545;
+}
+
+.eye-button {
+    background: #edf7f0;
+    color: #174b35;
+    border: 1px solid #c9dfd0;
+    border-radius: 7px;
+    padding: 7px 11px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.action-icon:hover,
+.eye-button:hover {
+    opacity: 0.85;
+}
+
+.form-panel {
+    display: none;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.form-panel.active {
+    display: block;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-panel {
+    background: #f1f3f5;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #333;
+}
+
+@media (max-width: 600px) {
+    .balance-actions {
+        width: 100%;
+    }
+
+    .action-icon {
+        flex: 1;
+    }
+}
+    </style>
+</head>
+
+<body data-hide-balances="{{ 'true' if hide_balances else 'false' }}">
+
+
+<header>
+    <h2>SAVEWISE</h2>
+
+    <div style="display:flex; align-items:center; gap:12px;">
+
+        <a href="{{ url_for('settings') }}"
+           style="background:white; color:#174b35; text-decoration:none;
+                  padding:10px 17px; border-radius:6px; font-weight:bold;">
+            Settings
+        </a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button class="logout-button" type="submit">Logout</button>
+        </form>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="welcome-card">
+        <h1>Welcome, {{ user.name }}!</h1>
+
+        <p>
+            Welcome to your personal savings dashboard.
+            Your savings information is private to your account.
+        </p>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </section>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Savings balances -->
+    <section class="section-card">
+
+        <div class="balance-heading">
+
+    <h2>Your Savings Balances</h2>
+
+    <div class="balance-actions">
+
+        <button
+            type="button"
+            class="action-icon deposit-icon"
+            onclick="togglePanel('deposit-panel')"
+        >
+            <span>＋</span> Deposit
+        </button>
+
+        <button
+            type="button"
+            class="action-icon withdraw-icon"
+            onclick="togglePanel('withdraw-panel')"
+        >
+            <span>－</span> Withdraw
+        </button>
+
+        <form
+    method="POST"
+    action="{{ url_for('save_dashboard_preferences') }}"
+    id="dashboard-preferences-form"
+    style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"
+>
+
+    <input
+        type="hidden"
+        name="hide_balances"
+        id="hide-balances-value"
+        value="{{ 'true' if hide_balances else 'false' }}"
+    >
+
+    <select
+        name="display_currency"
+        id="display-currency"
+        style="width:auto; min-width:130px;"
+        onchange="this.form.submit()"
+    >
+        <option value="KES" {% if display_currency == 'KES' %}selected{% endif %}>KES - Kenya</option>
+        <option value="USD" {% if display_currency == 'USD' %}selected{% endif %}>USD - US Dollar</option>
+        <option value="GBP" {% if display_currency == 'GBP' %}selected{% endif %}>GBP - British Pound</option>
+        <option value="EUR" {% if display_currency == 'EUR' %}selected{% endif %}>EUR - Euro</option>
+        <option value="UGX" {% if display_currency == 'UGX' %}selected{% endif %}>UGX - Uganda</option>
+        <option value="TZS" {% if display_currency == 'TZS' %}selected{% endif %}>TZS - Tanzania</option>
+        <option value="ZAR" {% if display_currency == 'ZAR' %}selected{% endif %}>ZAR - South Africa</option>
+        <option value="CAD" {% if display_currency == 'CAD' %}selected{% endif %}>CAD - Canada</option>
+        <option value="AUD" {% if display_currency == 'AUD' %}selected{% endif %}>AUD - Australia</option>
+    </select>
+
+    <button
+        type="button"
+        class="eye-button"
+        id="balance-eye"
+        onclick="toggleBalances()"
+        aria-label="Hide or reveal balances"
+        title="Hide or reveal balances"
+    >
+        {% if hide_balances %}🙈{% else %}👁{% endif %}
+    </button>
+
+</form>
+
+    </div>
+
+</div>
+
+                <p class="section-description">
+            Your total savings are automatically converted into your selected display currency.
+        </p>
+
+        {% if balances %}
+
+            <div class="balance-grid">
+
+                <div class="balance-card">
+
+                    <h3>Total Savings ({{ display_currency }})</h3>
+
+                    <div
+                        class="balance-amount"
+                        data-balance="{{ '{:,.2f}'.format(converted_balance) }}"
+                    >
+                        {% if hide_balances %}
+                            ••••••
+                        {% elif conversion_available %}
+                            {{ display_symbol }} {{ "{:,.2f}".format(converted_balance) }}
+                        {% else %}
+                            Conversion unavailable
+                        {% endif %}
+                    </div>
+
+                    <p class="section-description">
+                        {% if conversion_available %}
+                            Converted from all your savings currencies.
+                        {% else %}
+                            Exchange rates are currently unavailable. Please try again later.
+                        {% endif %}
+                    </p>
+
+                    {% if conversion_date and conversion_available %}
+                        <small>
+                            Exchange rate updated: {{ conversion_date }}
+                        </small>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <p>You have no savings balances yet.</p>
+                <p>Record your first deposit below.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Deposit form panel -->
+<section class="section-card form-panel" id="deposit-panel">
+
+    <div class="panel-heading">
+        <h2>Record a Savings Deposit</h2>
+
+        <button
+            type="button"
+            class="close-panel"
+            onclick="closePanel('deposit-panel')"
+        >
+            Close ✕
+        </button>
+    </div>
+
+        <p class="section-description">
+            Record money received into your savings account.
+            You can save deposits in different currencies.
+        </p>
+
+        <form method="POST" action="{{ url_for('deposit') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="amount">Deposit Amount *</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="currency">Currency *</label>
+
+                    <select id="currency" name="currency" required>
+                        <option value="">Select currency</option>
+                        <option value="KES">KES - Kenyan Shilling</option>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="UGX">UGX - Ugandan Shilling</option>
+                        <option value="TZS">TZS - Tanzanian Shilling</option>
+                        <option value="ZAR">ZAR - South African Rand</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                        <option value="AUD">AUD - Australian Dollar</option>
+                        <option value="Other">Other currency</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="source">Bank / Payment Source *</label>
+
+                    <input
+                        type="text"
+                        id="source"
+                        name="source"
+                        placeholder="e.g. Equity Bank, M-Pesa"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+    <label for="depositor_name">Name of Person Who Made the Deposit *</label>
+
+    <input
+        type="text"
+        id="depositor_name"
+        name="depositor_name"
+        placeholder="Enter depositor's full name"
+        maxlength="100"
+        required
+    >
+</div>
+
+                <div class="form-group">
+                    <label for="reference">Transaction Reference</label>
+
+                    <input
+                        type="text"
+                        id="reference"
+                        name="reference"
+                        placeholder="Enter transaction reference"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="deposit_date">Deposit Date *</label>
+
+                    <input
+                        type="date"
+                        id="deposit_date"
+                        name="deposit_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="deposit_time">Deposit Time *</label>
+
+                    <input
+                        type="time"
+                        id="deposit_time"
+                        name="deposit_time"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="bank_message">
+                        Original Bank Confirmation Message
+                    </label>
+
+                    <textarea
+                        id="bank_message"
+                        name="bank_message"
+                        placeholder="Paste the original bank or payment confirmation message here..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-button">
+                        Record Deposit
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+   
+ 
+
+    <!-- Withdrawal form panel -->
+    <section class="section-card form-panel" id="withdraw-panel">
+
+        <div class="panel-heading">
+            <h2>Record a Savings Withdrawal</h2>
+
+            <button
+                type="button"
+                class="close-panel"
+                onclick="closePanel('withdraw-panel')"
+            >
+                Close ✕
+            </button>
+        </div>
+
+        <p class="section-description">
+            Record money withdrawn from your savings.
+            Select the currency of the balance you want to withdraw from.
+        </p>
+
+        <form method="POST" action="{{ url_for('withdraw') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="withdraw-amount">Withdrawal Amount *</label>
+
+                    <input
+                        type="number"
+                        id="withdraw-amount"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="withdraw-currency">Currency *</label>
+
+                    <select id="withdraw-currency" name="currency" required>
+                        <option value="">Select currency</option>
+                        <option value="KES">KES - Kenyan Shilling</option>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="UGX">UGX - Ugandan Shilling</option>
+                        <option value="TZS">TZS - Tanzanian Shilling</option>
+                        <option value="ZAR">ZAR - South African Rand</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                        <option value="AUD">AUD - Australian Dollar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="withdraw-source">Withdrawal Source *</label>
+
+                    <input
+                        type="text"
+                        id="withdraw-source"
+                        name="source"
+                        placeholder="e.g. M-Pesa, Equity Bank, Cash"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+    <label for="withdraw-person">Name of Person Withdrawing *</label>
+
+    <input
+        type="text"
+        id="withdraw-person"
+        name="withdrawer_name"
+        placeholder="Enter full name of person withdrawing"
+        maxlength="100"
+        required
+    >
+</div>
+
+                <div class="form-group">
+                    <label for="withdraw-date">Withdrawal Date *</label>
+
+                    <input
+                        type="date"
+                        id="withdraw-date"
+                        name="withdraw_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="withdraw-time">Withdrawal Time *</label>
+
+                    <input
+                        type="time"
+                        id="withdraw-time"
+                        name="withdraw_time"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-button">
+                        Record Withdrawal
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    
+  
+<!-- Transaction History -->
+<section class="section-card">
+
+    <h2>Transaction History</h2>
+
+    <p class="section-description">
+        View and manage your deposits and withdrawals separately.
+        You can search and filter transactions using the controls below.
+    </p>
+
+    <!-- Transaction Filters -->
+    <div class="transaction-filters">
+
+        <div class="filter-group">
+            <label for="transaction-search">Search Transactions</label>
+            <input
+                type="text"
+                id="transaction-search"
+                placeholder="Receipt, reference or source..."
+            >
+        </div>
+
+        <div class="filter-group">
+            <label for="type-filter">Transaction Type</label>
+            <select id="type-filter">
+                <option value="">All Types</option>
+                <option value="deposit">Deposits</option>
+                <option value="withdrawal">Withdrawals</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="currency-filter">Currency</label>
+            <select id="currency-filter">
+                <option value="">All Currencies</option>
+                <option value="KES">KES</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="UGX">UGX</option>
+                <option value="TZS">TZS</option>
+                <option value="ZAR">ZAR</option>
+                <option value="CAD">CAD</option>
+                <option value="AUD">AUD</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="date-from">From Date</label>
+            <input type="date" id="date-from">
+        </div>
+
+        <div class="filter-group">
+            <label for="date-to">To Date</label>
+            <input type="date" id="date-to">
+        </div>
+
+        <button type="button" class="clear-filters" id="clear-filters">
+            Clear Filters
+        </button>
+
+    </div>
+
+    {% if savings %}
+
+        {% set deposits = savings | selectattr("type", "equalto", "deposit") | list %}
+        {% set withdrawals = savings | selectattr("type", "equalto", "withdrawal") | list %}
+
+        <p id="transaction-count"></p>
+
+        <!-- DEPOSIT HISTORY -->
+        <div class="history-section">
+
+            <h2>Deposit History</h2>
+
+            <p class="section-description">
+                All money deposited into your savings.
+            </p>
+
+            {% if deposits %}
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Receipt Number</th>
+                                <th>Depositor Name</th>
+                                <th>Amount</th>
+                                <th>Currency</th>
+                                <th>Source</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in deposits %}
+
+                                <tr
+                                    class="transaction-row"
+                                    data-type="{{ transaction.type|lower }}"
+                                    data-currency="{{ transaction.currency }}"
+                                    data-date="{{ transaction.transaction_date.strftime('%Y-%m-%d') }}"
+                                    data-reference="{{ transaction.get('reference', '') }}"
+                                    data-depositor="{{ transaction.get('depositor_name', '')|lower }}"
+                                >
+
+                                    <td>{{ transaction.receipt_number }}</td>
+
+                                    <td>
+                                        {{ transaction.get('depositor_name', 'Not recorded') }}
+                                    </td>
+
+                                    <td>
+                                        {{ "{:,.2f}".format(transaction.amount.to_decimal()) }}
+                                    </td>
+
+                                    <td>{{ transaction.currency }}</td>
+
+                                    <td>{{ transaction.source }}</td>
+
+                                    <td>
+                                        {{ transaction.transaction_date.strftime("%d %b %Y %H:%M") }}
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            href="{{ url_for('deposit_receipt', receipt_number=transaction.receipt_number) }}"
+                                            class="receipt-link"
+                                        >
+                                            View Receipt
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <p>No deposits recorded yet.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- WITHDRAWAL HISTORY -->
+        <div class="history-section" style="margin-top: 35px;">
+
+            <h2>Withdrawal History</h2>
+
+<p class="section-description">
+    All money withdrawn from your savings.
+</p>
+
+<div class="filter-group" style="max-width: 350px; margin: 15px 0;">
+    <label for="withdrawal-search">Search Withdrawals</label>
+    <input
+        type="text"
+        id="withdrawal-search"
+        placeholder="Search receipt, person's name, currency or source..."
+    >
+</div>
+
+            {% if withdrawals %}
+
+                <div class="table-wrapper">
+
+                    <table id="withdrawal-history-table">
+                        <thead>
+                            <tr>
+                                <th>Receipt Number</th>
+                                <th>Person Withdrawing</th>
+                                <th>Transaction Type</th>
+                                <th>Amount</th>
+                                <th>Currency</th>
+                                <th>Source</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in withdrawals %}
+
+                                <tr
+                                    class="transaction-row"
+                                    data-type="{{ transaction.type|lower }}"
+                                    data-currency="{{ transaction.currency }}"
+                                    data-date="{{ transaction.transaction_date.strftime('%Y-%m-%d') }}"
+                                    data-reference="{{ transaction.get('reference', '') }}"
+                                    data-depositor="{{ transaction.get('withdrawer_name', '')|lower }}"
+                                >
+
+                                    <td>{{ transaction.receipt_number }}</td>
+
+<td>
+    {{ transaction.get('withdrawer_name', 'Not recorded') }}
+</td>
+
+<td>Withdrawal</td>
+
+                                    <td>
+                                        {{ "{:,.2f}".format(transaction.amount.to_decimal()) }}
+                                    </td>
+
+                                    <td>{{ transaction.currency }}</td>
+
+                                    <td>{{ transaction.source }}</td>
+
+                                    <td>
+                                        {{ transaction.transaction_date.strftime("%d %b %Y %H:%M") }}
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            href="{{ url_for('withdrawal_receipt', receipt_number=transaction.receipt_number) }}"
+                                            class="receipt-link"
+                                        >
+                                            View Receipt
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <p>No withdrawals recorded yet.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div id="no-filter-results">
+            <p>No transactions match your filters.</p>
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <p>You haven't recorded any transactions yet.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+
+</main>
+
+
+
+<script>
+const messageBox = document.getElementById("bank_message");
+
+if (messageBox) {
+
+messageBox.addEventListener("input", function () {
+
+    const message = this.value.trim();
+
+    if (!message) return;
+
+    // Extract amount
+    const amountMatch = message.match(
+        /(?:Ksh|KES)\s*([\d,]+(?:\.\d{1,2})?)/i
+    );
+
+    // Extract M-Pesa transaction reference
+    const referenceMatch = message.match(
+        /^([A-Z0-9]{8,})\s+Confirmed/i
+    );
+
+    // Extract destination bank
+    const destinationMatch = message.match(
+        /sent to\s+(.+?)\s+for account/i
+    );
+
+    // Extract date and time
+    const dateTimeMatch = message.match(
+        /on\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})\s+at\s+(\d{1,2}):(\d{2})\s*(AM|PM)/i
+    );
+
+    if (amountMatch) {
+        document.getElementById("amount").value =
+            amountMatch[1].replace(/,/g, "");
+    }
+
+    if (referenceMatch) {
+        document.getElementById("reference").value =
+            referenceMatch[1];
+    }
+
+    if (destinationMatch) {
+        document.getElementById("source").value =
+            "M-Pesa - " + destinationMatch[1].trim();
+    }
+
+    if (amountMatch) {
+        document.getElementById("currency").value = "KES";
+    }
+
+    if (dateTimeMatch) {
+
+        let day = parseInt(dateTimeMatch[1], 10);
+        let month = parseInt(dateTimeMatch[2], 10);
+        let year = parseInt(dateTimeMatch[3], 10);
+
+        if (year < 100) {
+            year += 2000;
+        }
+
+        let hours = parseInt(dateTimeMatch[4], 10);
+        const minutes = dateTimeMatch[5];
+        const period = dateTimeMatch[6].toUpperCase();
+
+        if (period === "PM" && hours !== 12) {
+            hours += 12;
+        }
+
+        if (period === "AM" && hours === 12) {
+            hours = 0;
+        }
+
+        const formattedDate =
+            year + "-" +
+            String(month).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+
+        const formattedTime =
+            String(hours).padStart(2, "0") + ":" + minutes;
+
+        document.getElementById("deposit_date").value =
+            formattedDate;
+
+        document.getElementById("deposit_time").value =
+            formattedTime;
+    }
+
+});
+
+}
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("transaction-search");
+    const withdrawalSearch = document.getElementById("withdrawal-search");
+    const typeFilter = document.getElementById("type-filter");
+    const currencyFilter = document.getElementById("currency-filter");
+    const dateFrom = document.getElementById("date-from");
+    const dateTo = document.getElementById("date-to");
+    const clearButton = document.getElementById("clear-filters");
+
+    const rows = document.querySelectorAll(".transaction-row");
+    const countDisplay = document.getElementById("transaction-count");
+    const noResults = document.getElementById("no-filter-results");
+
+    function filterTransactions() {
+
+        const search = searchInput.value.toLowerCase().trim();
+        const selectedType = typeFilter.value.toLowerCase();
+        const selectedCurrency = currencyFilter.value;
+        const fromDate = dateFrom.value;
+        const toDate = dateTo.value;
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const rowText = row.textContent.toLowerCase();
+            const reference = row.dataset.reference.toLowerCase();
+            const depositor = row.dataset.depositor.toLowerCase();
+
+            const typeMatches =
+                !selectedType || row.dataset.type === selectedType;
+
+            const currencyMatches =
+                !selectedCurrency ||
+                row.dataset.currency === selectedCurrency;
+
+            const searchMatches =
+                !search ||
+                rowText.includes(search) ||
+                reference.includes(search)||
+                depositor.includes(search);
+
+                // Independent withdrawal search
+const withdrawalQuery = withdrawalSearch
+    ? withdrawalSearch.value.toLowerCase().trim()
+    : "";
+
+const withdrawalSearchMatches =
+    row.dataset.type !== "withdrawal" ||
+    !withdrawalQuery ||
+    rowText.includes(withdrawalQuery) ||
+    row.dataset.reference.includes(withdrawalQuery);
+
+            const transactionDate = row.dataset.date;
+
+            const fromMatches =
+                !fromDate || transactionDate >= fromDate;
+
+            const toMatches =
+                !toDate || transactionDate <= toDate;
+
+            const show =
+                typeMatches &&
+                currencyMatches &&
+                searchMatches &&
+                withdrawalSearchMatches &&
+                fromMatches &&
+                toMatches;
+
+            row.style.display = show ? "" : "none";
+
+            if (show) {
+                visibleCount++;
+            }
+
+        });
+
+        if (countDisplay) {
+            countDisplay.textContent =
+                "Showing " + visibleCount + " of " + rows.length +
+                " transactions";
+        }
+
+        if (noResults) {
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+    }
+
+    searchInput.addEventListener("input", filterTransactions);
+    if (withdrawalSearch) {
+    withdrawalSearch.addEventListener("input", filterTransactions);
+}
+    typeFilter.addEventListener("change", filterTransactions);
+    currencyFilter.addEventListener("change", filterTransactions);
+    dateFrom.addEventListener("change", filterTransactions);
+    dateTo.addEventListener("change", filterTransactions);
+
+    clearButton.addEventListener("click", function () {
+
+    searchInput.value = "";
+
+    if (withdrawalSearch) {
+        withdrawalSearch.value = "";
+    }
+
+    typeFilter.value = "";
+    currencyFilter.value = "";
+    dateFrom.value = "";
+    dateTo.value = "";
+
+    filterTransactions();
+
+});
+
+    filterTransactions();
+
+});
+</script>
+
+<script>
+// Open and close deposit/withdrawal panels
+function togglePanel(panelId) {
+
+    const panels = document.querySelectorAll(".form-panel");
+    const selectedPanel = document.getElementById(panelId);
+
+    const wasOpen = selectedPanel.classList.contains("active");
+
+    // Close all panels first
+    panels.forEach(function(panel) {
+        panel.classList.remove("active");
+    });
+
+    // Open selected panel if it was previously closed
+    if (!wasOpen) {
+        selectedPanel.classList.add("active");
+
+        selectedPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+function closePanel(panelId) {
+    document.getElementById(panelId).classList.remove("active");
+}
+
+
+// Hide and reveal savings balances
+let balancesHidden = document.body.dataset.hideBalances === "true";
+
+function toggleBalances() {
+
+    const preferencesForm = document.getElementById(
+        "dashboard-preferences-form"
+    );
+
+    const hiddenInput = document.getElementById(
+        "hide-balances-value"
+    );
+
+    balancesHidden = !balancesHidden;
+
+    hiddenInput.value = balancesHidden ? "true" : "false";
+
+    preferencesForm.submit();
+}
+
+</script>
+
+
+
+</body>
+</html>
